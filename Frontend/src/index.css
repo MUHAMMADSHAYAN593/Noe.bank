@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* NeoBank Backgrounds */
+    --bg-0: 240 6% 4%;
+    --bg-100: 240 5% 7%;
+    --bg-200: 240 4% 11%;
+    --bg-300: 240 4% 16%;
+    --bg-400: 240 4% 24%;
+
+    /* Text */
+    --text-100: 0 0% 98%;
+    --text-200: 240 5% 90%;
+    --text-300: 240 4% 63%;
+    --text-400: 240 4% 44%;
+
+    /* Accent (Indigo) */
+    --accent: 245 58% 61%;
+    --accent-hover: 245 60% 55%;
+    --accent-muted: 245 58% 61%;
+    --accent-glow: 245 58% 61%;
+
+    /* Semantic */
+    --success: 142 71% 45%;
+    --success-muted: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --warning-muted: 38 92% 50%;
+    --danger: 0 84% 60%;
+    --danger-muted: 0 84% 60%;
+
+    /* Mapped to shadcn variables */
+    --background: 240 6% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 4% 11%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 4% 11%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 245 58% 61%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 4% 63%;
+
+    --accent: 245 58% 61%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 4% 24%;
+    --input: 240 4% 16%;
+    --ring: 245 58% 61%;
+
+    --radius: 14px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(245 58% 10% / 0.4);
+    --shadow-md: 0 8px 32px hsl(245 58% 10% / 0.5);
+    --shadow-lg: 0 20px 60px hsl(245 58% 10% / 0.6);
+    --shadow-glow: 0 0 40px hsl(245 58% 61% / 0.2);
+
+    --sidebar-background: 240 5% 7%;
+    --sidebar-foreground: 240 4% 63%;
+    --sidebar-primary: 245 58% 61%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 58% 61%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 4% 24%;
+    --sidebar-ring: 245 58% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'Geist Mono', monospace;
+}
+
+/* Animations */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -20px) scale(1.05); }
+  50% { transform: translate(-20px, 15px) scale(0.95); }
+  75% { transform: translate(15px, 25px) scale(1.02); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 hsl(245 58% 61% / 0.4); }
+  70% { box-shadow: 0 0 0 20px hsl(245 58% 61% / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(245 58% 61% / 0); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-fade-slide-in-1 { animation: fadeSlideIn 0.6s ease forwards; }
+.animate-fade-slide-in-2 { animation: fadeSlideIn 0.6s 0.1s ease both; }
+.animate-fade-slide-in-3 { animation: fadeSlideIn 0.6s 0.2s ease both; }
+.animate-fade-slide-in-4 { animation: fadeSlideIn 0.6s 0.3s ease both; }
+.animate-drift { animation: drift 20s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-in-out infinite; }
